@@ -1,0 +1,40 @@
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "docs/**",
+    "dist/**",
+    "build/**",
+    "public/**",
+    "next-env.d.ts",
+  ]),
+  {
+    files: ["components/ui/**/*.{ts,tsx}", "hooks/use-mobile.ts"],
+    rules: {
+      "@typescript-eslint/no-unused-vars": "off",
+      "react-hooks/purity": "off",
+      "react-hooks/set-state-in-effect": "off",
+    },
+  },
+  {
+    files: ["components/pdf-editor/**/*.{ts,tsx}"],
+    rules: {
+      // PDF thumbnails & lightbox render client-side canvas Data URLs and run in standalone Vite Pages too
+      "@next/next/no-img-element": "off",
+    },
+  },
+  {
+    files: ["electron/**/*.cjs"],
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+    },
+  },
+]);
+
+export default eslintConfig;
