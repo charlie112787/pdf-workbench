@@ -2,7 +2,7 @@
 
 一個完全在瀏覽器本機執行的純前端 PDF 編輯器：匯入多份 PDF、拖曳排序整份文件、逐頁旋轉／複製／刪除／搬移／插入空白頁／高畫質預覽，完成後直接匯出。所有解析與匯出都在使用者的裝置上進行（`pdfjs-dist` + `pdf-lib`），**檔案絕不會上傳到任何伺服器**。
 
-- 線上版（啟用 GitHub Pages 後）：<https://charlie112787.github.io/pdf-workbench/>
+- 線上版：<https://pdf.charlie127.dpdns.org/>
 - 授權：[MIT](LICENSE)
 
 ## 主要功能
@@ -31,7 +31,7 @@
 
 ## 開始使用
 
-需要 [Node.js](https://nodejs.org/) 22.13 以上。
+需要 [Node.js](https://nodejs.org/) 22.19 以上。
 
 ```sh
 git clone https://github.com/charlie112787/pdf-workbench.git
